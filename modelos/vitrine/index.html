@@ -6,6 +6,7 @@
 <title>Carregando…</title>
 <meta name="description" content="">
 <meta name="theme-color" content="#3D1220">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -37,7 +38,10 @@ const CONFIG = {
   cores: { profundo: "#3D1220", medio: "#7A2840", claro: "#E2B3BB", acento: "#9AA24E" },
 
   logo: "",
-  fotoTopo: "",
+  fotoTopo: "",       // foto principal. Vazio = monograma.
+  efeito3d: true,     // monograma em vidro 3D no topo (só sem fotoTopo)
+  fonte3d: "serif",   // "sans", "serif" ou "classica"
+  cor3d: "",          // cor do vidro da 2ª letra. Vazio = tom claro da marca.
 
   horarios: [
     { dia: 2, abre: "11:30", fecha: "22:00" }, { dia: 3, abre: "11:30", fecha: "22:00" },
@@ -174,6 +178,12 @@ header.scrolled{border-color:var(--line)}
 .arch{position:relative;aspect-ratio:4/5.4;border-radius:240px 240px 0 0;overflow:hidden;background:radial-gradient(120% 80% at 30% 15%,var(--brand),var(--deep) 70%)}
 .arch img{width:100%;height:100%;object-fit:cover}
 .arch .mono{position:absolute;left:10%;right:10%;top:22%;width:80%;height:auto}
+.arch .mono{transition:opacity .8s}
+.arch canvas.mono3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s;touch-action:pan-y}
+.arch.has3d canvas.mono3d{opacity:1}
+.arch.has3d .mono{opacity:0}
+[data-tilt]{transform-style:preserve-3d;will-change:transform}
+.card,.review,.reserve{box-shadow:0 1px 0 #fff inset,0 2px 4px -2px color-mix(in srgb,var(--deep) 16%,transparent),0 24px 44px -30px color-mix(in srgb,var(--deep) 50%,transparent)}
 .arch::after{content:"";position:absolute;inset:14px 14px 0;border:1px solid color-mix(in srgb,#fff 35%,transparent);border-bottom:0;border-radius:226px 226px 0 0;pointer-events:none}
 .ribbon{position:absolute;left:-8%;right:-8%;bottom:-1px;height:64px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
 .glass{position:absolute;right:-6%;bottom:16%;background:color-mix(in srgb,#fff 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #fff;border-radius:18px;padding:14px 18px;box-shadow:0 22px 50px -24px color-mix(in srgb,var(--deep) 70%,transparent);font-size:14px;line-height:1.35;color:var(--muted);display:flex;gap:12px;align-items:center}
@@ -464,7 +474,7 @@ footer a{color:#fff}
   } else { $("#rateChip").remove(); $("#rating").remove(); }
 
   // Destaques
-  $("#feat").innerHTML = C.destaques.map(d => `<article class="card"><div class="pic">${d.foto ? `<img src="${esc(d.foto)}" alt="${esc(d.nome)}" loading="lazy">` : mono(C.cores.medio, C.cores.claro)}</div><div class="tx"><h3>${esc(d.nome)}</h3><p>${esc(d.texto)}</p></div></article>`).join("");
+  $("#feat").innerHTML = C.destaques.map(d => `<article class="card" data-tilt><div class="pic">${d.foto ? `<img src="${esc(d.foto)}" alt="${esc(d.nome)}" loading="lazy">` : mono(C.cores.medio, C.cores.claro)}</div><div class="tx"><h3>${esc(d.nome)}</h3><p>${esc(d.texto)}</p></div></article>`).join("");
   const feat = $("#feat"), step = () => feat.firstElementChild ? feat.firstElementChild.getBoundingClientRect().width + 18 : 300;
   $("#prev").onclick = () => feat.scrollBy({ left: -step(), behavior: "smooth" });
   $("#next").onclick = () => feat.scrollBy({ left: step(), behavior: "smooth" });
@@ -543,7 +553,7 @@ footer a{color:#fff}
 
   // Avaliações
   if (!C.avaliacoes.length && !C.notaGoogle) $("#avaliacoes").remove();
-  $("#reviews").innerHTML = C.avaliacoes.map(a => `<blockquote class="review rv"><span class="stars" aria-hidden="true">★★★★★</span><p>“${esc(a.texto)}”</p><cite>${esc(a.nome)}</cite></blockquote>`).join("");
+  $("#reviews").innerHTML = C.avaliacoes.map(a => `<blockquote class="review rv" data-tilt><span class="stars" aria-hidden="true">★★★★★</span><p>“${esc(a.texto)}”</p><cite>${esc(a.nome)}</cite></blockquote>`).join("");
 
   // Horários e status
   const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
@@ -559,6 +569,20 @@ footer a{color:#fff}
     if (t && mins < toMin(t.abre)) { nx = t; lb = "hoje"; }
     else for (let i = 1; i <= 7; i++) { const d = (today + i) % 7, h = byDay(d); if (h) { nx = h; lb = i === 1 ? "amanhã" : DIAS[d].toLowerCase(); break; } }
     $("#stMain").textContent = "Fechado agora"; $("#stSub").textContent = nx ? `abre ${lb} às ${fmt(nx.abre)}` : "";
+  }
+
+  // Monograma em vidro 3D (com reserva automática no monograma plano)
+  if (!C.fotoTopo && C.efeito3d !== false) import("./mono3d.js").then(m => m.monograma3D($("#arch"), C)).catch(() => {});
+
+  // Profundidade: cartões inclinam levemente seguindo o mouse (só em computador)
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $$("[data-tilt]").forEach(el => {
+      el.style.transition = "transform .35s ease";
+      el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-3px)`; });
+      el.addEventListener("pointerleave", () => el.style.transform = "");
+    });
   }
 
   // Cabeçalho e revelação
