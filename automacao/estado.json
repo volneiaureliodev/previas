@@ -1,0 +1,7 @@
+{
+  "ordemCidades": ["Palmeira dos Índios", "Penedo", "Santana do Ipanema", "Coruripe", "Delmiro Gouveia", "Marechal Deodoro", "Maragogi", "São Miguel dos Milagres", "Piranhas"],
+  "proximaCidade": 0,
+  "ramosLiberais": ["dentista", "fisioterapeuta", "psicólogo", "nutricionista", "advogado", "contador", "veterinário", "fonoaudiólogo", "arquiteto"],
+  "ramosEmpresas": ["oficina mecânica", "salão de beleza", "barbearia", "clínica de estética", "pet shop", "academia", "restaurante", "pousada", "loja de materiais de construção"],
+  "execucoes": []
+}
