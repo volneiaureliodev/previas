@@ -28,7 +28,7 @@ Economize uso: buscas curtas, sem páginas desnecessárias.
 6. **Publicar.** `git add`, commit (autor "Volnei Aurélio" <volneiaureliodev@users.noreply.github.com>) e push para `main`. O Cloudflare Pages publica em 1 a 2 minutos. Confira que cada link responde 200 antes de mandar o e-mail (espere e tente de novo se ainda não).
 7. **Planilha.** Para cada empresa do dia: atualize ou crie a linha (A–H, I com o link, K com observações), Status "Prévia enviada", J = hoje, C = hoje + 2 dias úteis.
    **Follow-ups:** linhas com Status "Prévia enviada" e C ≤ hoje: se J foi há ~2 dias, follow-up 1 (C = hoje + 3 dias úteis); se já teve follow-up 1, follow-up 2 e depois C vazio. Registre em K ("FU1 em dd/mm").
-8. **E-mail.** Do Gmail do Volnei para ele mesmo (aureliosvolnei@gmail.com) — autorizado por ele. Assunto: "Empresas do dia — dd/mm (N novas, M follow-ups)". HTML simples e legível no celular. Para cada empresa: nome, ramo, cidade, nota/avaliações, link da prévia, e botões:
+8. **E-mail.** Do Gmail conectado (aureliosvolnei@gmail.com) para o e-mail de trabalho do Volnei, volneiaurelio.dev@gmail.com — autorizado por ele. Assunto: "Empresas do dia — dd/mm (N novas, M follow-ups)". HTML simples e legível no celular. Para cada empresa: nome, ramo, cidade, nota/avaliações, link da prévia, e botões:
    - "Enviar 1ª mensagem" → `https://wa.me/55DDDNUMERO?text=<mensagem 1 preenchida, URL-encoded>`
    - "Enviar prévia (quando responder)" → mesma coisa com a mensagem 2 preenchida (com o link da prévia).
    Depois os follow-ups com o botão da mensagem certa. No fim: lembrete de enviar entre 9h e 11h, e "me responda no Claude quando alguém responder".
