@@ -39,6 +39,7 @@ const CONFIG = {
 
   logo: "",       // arquivo da logo do cliente (svg/png). Vazio = monograma automático.
   fotoTopo: "",   // foto principal (fachada, equipe). Vazio = monograma.
+  logo3d: "",     // opcional: arquivo só para o 3D (ex.: versão SVG da logo). Vazio = usa a logo acima.
   efeito3d: true, // monograma em vidro 3D no topo (só aparece quando não há fotoTopo)
   fonte3d: "sans", // "sans" (reta), "serif" (com serifa) ou "classica" (elegante)
   cor3d: "",       // cor do vidro da 2ª letra. Vazio = tom claro da marca.
@@ -199,6 +200,8 @@ header.scrolled{border-color:var(--line)}
 
 /* 3D: monograma em vidro e profundidade nos cartões */
 .arch .mono,.arch .grid{transition:opacity .8s}
+.arch .logo-flat{position:absolute;left:20%;right:20%;top:24%;width:auto;aspect-ratio:1;display:grid;place-items:center;padding:9%;border-radius:28px;background:color-mix(in srgb,#fff 86%,transparent);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.arch .logo-flat img{width:100%;height:100%;object-fit:contain}
 .arch canvas.mono3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s;touch-action:pan-y}
 .arch.has3d canvas.mono3d{opacity:1}
 .arch.has3d .mono,.arch.has3d .grid{opacity:0}
@@ -470,7 +473,7 @@ footer a{color:#fff}
   // Arte do topo
   const arch = $("#arch");
   if (C.fotoTopo) arch.insertAdjacentHTML("beforeend", `<img src="${esc(C.fotoTopo)}" alt="${esc(C.nome)}">`);
-  else arch.insertAdjacentHTML("beforeend", mono("", "#fff", C.cores.claro, .95));
+  else arch.insertAdjacentHTML("beforeend", C.logo ? `<div class="mono logo-flat"><img src="${esc(C.logo)}" alt=""></div>` : mono("", "#fff", C.cores.claro, .95));
 
   // Contato
   const wa = (t = C.mensagemWhatsapp) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;

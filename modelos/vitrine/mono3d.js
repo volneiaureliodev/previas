@@ -1,11 +1,15 @@
-/* Monograma em vidro 3D (Three.js).
-   Lê as iniciais e as cores do CONFIG e desenha as letras em vidro dentro do arco.
+/* Monograma ou logo em vidro 3D (Three.js).
+   Com logo em SVG: o desenho da logo vira peça de vidro 3D nas cores dela.
+   Com logo em PNG/JPG: a logo aparece sobre uma placa de vidro 3D.
+   Sem logo: as iniciais do CONFIG viram letras de vidro.
    Se o aparelho não tiver WebGL, se a pessoa preferir menos movimento ou se algo falhar,
    o monograma plano (SVG) continua no lugar. Nada para editar aqui. */
 import * as THREE from "three";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const FONTES = {
   sans: "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json",
@@ -55,11 +59,6 @@ export async function monograma3D(box, C) {
   const rim = new THREE.DirectionalLight(new THREE.Color(cores.claro), 2.2); rim.position.set(-6, -2, 3); scene.add(rim);
   scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 
-  let font;
-  try { font = await new FontLoader().loadAsync(FONTES[C.fonte3d] || FONTES.sans); }
-  catch { renderer.dispose(); return false; }
-  for (const ch of letras) if (!font.data.glyphs[ch]) { renderer.dispose(); return false; }
-
   const vidro = (cor, dist = 7) => new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(cor), metalness: 0, roughness: 0.08,
     transmission: 1, thickness: 1.4, ior: 1.45,
@@ -74,15 +73,27 @@ export async function monograma3D(box, C) {
     geo.computeBoundingBox(); geo.center();
     return new THREE.Mesh(geo, vidro(cor, dist));
   };
-  const a = peca(letras[0], "#ffffff");
-  grupo.add(a);
-  if (letras.length === 2) {
-    const b = peca(letras[1], C.cor3d || cores.claro, 2.6);
-    const w = a.geometry.boundingBox.max.x - a.geometry.boundingBox.min.x;
-    a.position.x = -w * 0.36; b.position.x = w * 0.36; b.position.z = -0.5;
-    grupo.add(b);
+
+  let font, temLogo = false;
+  const arquivoLogo = C.logo3d || C.logo;
+  if (arquivoLogo) {
+    try { temLogo = await (/\.svg(\?|$)/i.test(arquivoLogo) ? logoSVG : logoImagem)(grupo, arquivoLogo, vidro); }
+    catch { temLogo = false; }
   }
-  const larg = new THREE.Box3().setFromObject(grupo).getSize(new THREE.Vector3()).x;
+  if (!temLogo) {
+    try { font = await new FontLoader().loadAsync(FONTES[C.fonte3d] || FONTES.sans); }
+    catch { renderer.dispose(); return false; }
+    for (const ch of letras) if (!font.data.glyphs[ch]) { renderer.dispose(); return false; }
+    const a = peca(letras[0], "#ffffff");
+    grupo.add(a);
+    if (letras.length === 2) {
+      const b = peca(letras[1], C.cor3d || cores.claro, 2.6);
+      const w = a.geometry.boundingBox.max.x - a.geometry.boundingBox.min.x;
+      a.position.x = -w * 0.36; b.position.x = w * 0.36; b.position.z = -0.5;
+      grupo.add(b);
+    }
+  }
+  const medida = new THREE.Box3().setFromObject(grupo).getSize(new THREE.Vector3());
 
   const ajustar = () => {
     const r = box.getBoundingClientRect(); if (!r.width) return;
@@ -90,7 +101,8 @@ export async function monograma3D(box, C) {
     camera.aspect = r.width / r.height;
     // enquadra as letras com folga nas laterais
     const visivel = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
-    grupo.scale.setScalar(Math.min(1, (visivel * 0.6) / larg));
+    const alturaVisivel = visivel / camera.aspect;
+    grupo.scale.setScalar(Math.min(1, (visivel * 0.6) / medida.x, (alturaVisivel * 0.5) / medida.y));
     grupo.position.y = 0.6;
     camera.updateProjectionMatrix();
   };
@@ -125,8 +137,62 @@ export async function monograma3D(box, C) {
 
   canvas.className = "mono3d";
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", C.nome);
+  canvas.setAttribute("aria-label", temLogo ? `Logo de ${C.nome}` : C.nome);
   box.append(canvas);
   requestAnimationFrame(() => box.classList.add("has3d"));
+  return true;
+}
+
+/* Logo vetorial: cada parte preenchida da logo vira uma peça de vidro na cor dela */
+async function logoSVG(grupo, url, vidro) {
+  const data = await new SVGLoader().loadAsync(url);
+  const partes = [];
+  for (const path of data.paths) {
+    const fill = path.userData?.style?.fill;
+    if (!fill || fill === "none" || path.userData.style.fillOpacity === 0) continue;
+    for (const shape of SVGLoader.createShapes(path)) partes.push({ shape, cor: path.color });
+  }
+  if (!partes.length) return false;
+
+  // tamanho da logo, para a espessura e o encaixe ficarem iguais em qualquer arquivo
+  const caixa = new THREE.Box2();
+  for (const { shape } of partes) for (const p of shape.getPoints(24)) caixa.expandByPoint(p);
+  const tam = Math.max(caixa.max.x - caixa.min.x, caixa.max.y - caixa.min.y) || 1;
+
+  const peca = new THREE.Group();
+  partes.forEach(({ shape, cor }, i) => {
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: tam * 0.12, curveSegments: 16,
+      bevelEnabled: true, bevelThickness: tam * 0.02, bevelSize: tam * 0.012, bevelSegments: 5 });
+    const hex = "#" + cor.getHexString();
+    // vidro colorido: mantém a cor da logo viva em vez de escurecer como vidro grosso
+    const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({
+      color: cor, metalness: 0, roughness: 0.14, transmission: 0.42, thickness: 1, ior: 1.45,
+      attenuationColor: cor, attenuationDistance: 20, emissive: cor, emissiveIntensity: 0.22,
+      clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.2, specularIntensity: 1, envMapIntensity: 1.6,
+    }));
+    m.position.z = i * tam * 0.004; // evita que camadas sobrepostas pisquem
+    peca.add(m);
+  });
+  peca.scale.set(6.4 / tam, -6.4 / tam, 6.4 / tam); // SVG tem o eixo Y invertido
+  const centro = new THREE.Box3().setFromObject(peca).getCenter(new THREE.Vector3());
+  peca.position.sub(centro);
+  grupo.add(peca);
+  return true;
+}
+
+/* Logo em imagem: aparece sobre uma placa de vidro com bordas arredondadas */
+async function logoImagem(grupo, url, vidro) {
+  const tex = await new THREE.TextureLoader().loadAsync(url);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const ar = tex.image.width / tex.image.height;
+  const w = ar >= 1 ? 5.6 : 5.6 * ar, h = w / ar;
+  const placa = new THREE.Mesh(new RoundedBoxGeometry(w + 1.4, h + 1.4, 0.6, 6, 0.45), vidro("#ffffff", 9));
+  const fundo = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.9, h + 0.9),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.82 }));
+  fundo.position.z = 0.31;
+  const img = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
+  img.position.z = 0.33;
+  grupo.add(placa, fundo, img);
   return true;
 }

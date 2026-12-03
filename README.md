@@ -39,3 +39,13 @@ Os dois modelos seguem a construção de marca do designer do site da Sheyla:
 - **Vercel**: só no plano Pro, porque o plano Hobby grátis não permite uso comercial.
 
 Os sites são HTML estático, sem build: basta enviar a pasta.
+
+## Logo do cliente em 3D
+
+- Coloque o arquivo da logo na pasta do cliente e escreva o nome em `logo` no CONFIG (ex.: `logo: "logo.svg"`).
+- **SVG:** a logo vira peça de vidro 3D nas cores dela.
+- **PNG/JPG:** a logo aparece sobre uma placa de vidro 3D. Para virar peça 3D, converta antes:
+  `python3 ferramentas/logo_para_svg.py logo.png logo.svg` (precisa de `pip install potracer pillow numpy`).
+  Funciona bem em logos simples, de poucas cores. Com degradê ou foto, fique com a placa.
+- `logo3d` (opcional) usa um arquivo só para o 3D, mantendo outra versão no cabeçalho.
+- Sem logo, o 3D usa as iniciais. Se o aparelho não tiver 3D, aparece a versão plana.
