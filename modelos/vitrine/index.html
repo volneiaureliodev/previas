@@ -550,7 +550,7 @@ footer a{color:#fff}
 
   // Galeria
   if (!C.fotos.length) $("#fotos").remove();
-  $("#gallery").innerHTML = C.fotos.map(f => f.src
+  if ($("#gallery")) $("#gallery").innerHTML = C.fotos.map(f => f.src
     ? `<figure class="ph rv"><img src="${esc(f.src)}" alt="${esc(f.legenda)}" loading="lazy"><figcaption>${esc(f.legenda)}</figcaption></figure>`
     : `<figure class="ph empty rv">${mono(C.cores.medio, C.cores.claro)}<figcaption>${esc(f.legenda)}</figcaption></figure>`).join("");
 
