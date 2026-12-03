@@ -1,7 +1,44 @@
 {
-  "ordemCidades": ["Palmeira dos Índios", "Penedo", "Santana do Ipanema", "Coruripe", "Delmiro Gouveia", "Marechal Deodoro", "Maragogi", "São Miguel dos Milagres", "Piranhas"],
+  "ordemCidades": [
+    "Palmeira dos Índios",
+    "Penedo",
+    "Santana do Ipanema",
+    "Coruripe",
+    "Delmiro Gouveia",
+    "Marechal Deodoro",
+    "Maragogi",
+    "São Miguel dos Milagres",
+    "Piranhas"
+  ],
   "proximaCidade": 0,
-  "ramosLiberais": ["dentista", "fisioterapeuta", "psicólogo", "nutricionista", "advogado", "contador", "veterinário", "fonoaudiólogo", "arquiteto"],
-  "ramosEmpresas": ["oficina mecânica", "salão de beleza", "barbearia", "clínica de estética", "pet shop", "academia", "restaurante", "pousada", "loja de materiais de construção"],
-  "execucoes": []
+  "ramosLiberais": [
+    "dentista",
+    "fisioterapeuta",
+    "psicólogo",
+    "nutricionista",
+    "advogado",
+    "contador",
+    "veterinário",
+    "fonoaudiólogo",
+    "arquiteto"
+  ],
+  "ramosEmpresas": [
+    "oficina mecânica",
+    "salão de beleza",
+    "barbearia",
+    "clínica de estética",
+    "pet shop",
+    "academia",
+    "restaurante",
+    "pousada",
+    "loja de materiais de construção"
+  ],
+  "execucoes": [
+    {
+      "data": "2026-12-03",
+      "novas": 5,
+      "followups": 0,
+      "observacao": "Palmeira dos Índios: Ortodent, JB Odontologia, Dra Ellen Christie, Pataslândia, Oficina do Pequeno (da planilha). Endereço/horário não confirmados (busca limitada). Resta J R Pneus na cidade. Corrigido erro da galeria vazia nos modelos."
+    }
+  ]
 }
