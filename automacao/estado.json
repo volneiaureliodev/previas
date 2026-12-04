@@ -10,7 +10,7 @@
     "São Miguel dos Milagres",
     "Piranhas"
   ],
-  "proximaCidade": 0,
+  "proximaCidade": 1,
   "ramosLiberais": [
     "dentista",
     "fisioterapeuta",
@@ -39,6 +39,12 @@
       "novas": 5,
       "followups": 0,
       "observacao": "Palmeira dos Índios: Ortodent, JB Odontologia, Dra Ellen Christie, Pataslândia, Oficina do Pequeno (da planilha). Endereço/horário não confirmados (busca limitada). Resta J R Pneus na cidade. Corrigido erro da galeria vazia nos modelos."
+    },
+    {
+      "data": "2026-12-04",
+      "novas": 5,
+      "followups": 0,
+      "observacao": "J R Pneus (última de Palmeira dos Índios; cidade esgotada, segue Penedo) + Penedo: Dr. Walter Morais, COP, PetClin, DermoCllin. Endereço/horário/Instagram não achados. Deploy Cloudflare OK (links não testados daqui: proxy bloqueia pages.dev). Reserva aprovada em Penedo: Baby Bicho."
     }
   ]
 }
