@@ -3,9 +3,9 @@
 Esta rotina roda de segunda a sexta, sem ninguém olhando. Não faça perguntas: decida pelo mais razoável e registre no e-mail o que decidiu.
 
 ## Meta do dia
-Preparar **3 empresas novas** (2 profissionais liberais + 1 pequena empresa, quando houver), cada uma com uma **prévia personalizada com a identidade dela**, e os **follow-ups do dia**, e mandar tudo num e-mail para o Volnei.
+Preparar **3 empresas novas** (2 profissionais liberais + 1 pequena empresa, quando houver), cada uma com uma **prévia personalizada com a identidade dela**, e mandar tudo num e-mail para o Volnei.
 Qualidade vale mais que quantidade: melhor 3 prévias que pareçam feitas sob medida do que 5 genéricas. Mesmo assim, economize uso: buscas curtas, sem páginas desnecessárias.
-As empresas abordadas antes de 05/12/2026 ficam como estão (só follow-ups); a mudança vale para as novas.
+Empresas que já apareceram em e-mails anteriores não voltam ao e-mail (o Volnei já enviou a mensagem para todas). Follow-ups só quando o Volnei pedir.
 
 ## Fontes e arquivos
 - Repositório: `volneiaureliodev/previas` (este). Estado em `automacao/estado.json`.
@@ -39,9 +39,9 @@ As empresas abordadas antes de 05/12/2026 ficam como estão (só follow-ups); a 
    - Confira que o `<head>` da prévia tem `<meta name="robots" content="noindex">` (a prévia usa a marca da empresa antes de ela contratar, então não pode aparecer no Google).
    - Link da prévia: `https://volneiaurelio-sites.pages.dev/clientes/<slug>/`
 7. **Publicar.** `git add`, commit (autor "Volnei Aurélio" <volneiaureliodev@users.noreply.github.com>) e push para `main`. O Cloudflare Pages publica em 1 a 2 minutos. Confira que cada link responde 200 antes de mandar o e-mail (espere e tente de novo se ainda não).
-8. **Planilha.** Para cada empresa do dia: atualize ou crie a linha (A–H, I com o link, K com observações), Status "Prévia enviada", J = hoje, C = hoje + 2 dias úteis.
-   **Follow-ups:** linhas com Status "Prévia enviada" e C ≤ hoje: se J foi há ~2 dias, follow-up 1 (C = hoje + 3 dias úteis); se já teve follow-up 1, follow-up 2 e depois C vazio. Registre em K ("FU1 em dd/mm").
-9. **E-mail.** Do Gmail conectado do Volnei para ele mesmo, aurelios.volnei@gmail.com — autorizado por ele. Assunto: "Empresas do dia — dd/mm (N novas, M follow-ups)". HTML simples e legível no celular. Para cada empresa: nome, ramo, cidade, nota/avaliações, link da prévia, e botões:
+8. **Planilha.** Para cada empresa do dia: atualize ou crie a linha (A–H, I com o link, K com observações), Status "Prévia enviada", J = hoje, C vazio.
+   **Sem follow-ups automáticos (regra do Volnei, 07/12/2026):** o Volnei envia a mensagem para todas as empresas que recebe no e-mail. Cada empresa aparece no e-mail **uma única vez**, no dia em que a prévia é criada. Nunca repita empresas já enviadas em e-mails anteriores (nem como follow-up), a não ser que o Volnei peça explicitamente numa conversa. Não preencha C nem crie follow-ups por conta própria.
+9. **E-mail.** Do Gmail conectado do Volnei para ele mesmo, aurelios.volnei@gmail.com — autorizado por ele. Assunto: "Empresas do dia — dd/mm (N novas)". HTML simples e legível no celular. Para cada empresa: nome, ramo, cidade, nota/avaliações, link da prévia, e botões:
    - Uma linha "Identidade usada" (ex.: "cores da fachada verde e amarelo; logo só texto; estilo popular").
    - "Enviar 1ª mensagem (com a prévia)" → `https://wa.me/55DDDNUMERO?text=<mensagem com prévia preenchida, URL-encoded>`. A partir de 05/12/2026 a prévia vai **já na primeira mensagem**, com este texto (troque só os colchetes):
      > Bom dia, [Nome]! Tudo bem?
@@ -52,7 +52,7 @@ As empresas abordadas antes de 05/12/2026 ficam como estão (só follow-ups); a 
      > (Se não tiver interesse, é só me avisar que não envio mais mensagens.)
      Se a empresa não tiver nota no Google, tire a frase da nota.
    - "Enviar preço (quando gostar)" → mensagem 3 do Kit Comercial.
-   Depois os follow-ups com o botão da mensagem certa. No fim: lembrete de enviar entre 9h e 11h, e "me responda no Claude quando alguém responder".
+   Não inclua follow-ups nem empresas de e-mails anteriores (ver passo 8). No fim: lembrete de enviar entre 9h e 11h, e "me responda no Claude quando alguém responder".
 10. **Estado.** Avance `proximaCidade` (volta ao 0 no fim) quando a cidade não render mais empresas; registre em `execucoes` {data, novas, followups, observacao} (mantenha só as últimas 30). Commit e push.
 
 ## Se algo falhar
