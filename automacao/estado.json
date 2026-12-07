@@ -45,6 +45,12 @@
       "novas": 5,
       "followups": 0,
       "observacao": "J R Pneus (última de Palmeira dos Índios; cidade esgotada, segue Penedo) + Penedo: Dr. Walter Morais, COP, PetClin, DermoCllin. Endereço/horário/Instagram não achados. Deploy Cloudflare OK (links não testados daqui: proxy bloqueia pages.dev). Reserva aprovada em Penedo: Baby Bicho."
+    },
+    {
+      "data": "2026-12-07",
+      "novas": 3,
+      "followups": 5,
+      "observacao": "Penedo (da planilha): Sorriclin, Clínica Cintia Paulino, Baby Bicho. Nenhuma com identidade visual encontrada online (monograma + paleta do ramo, 3 estilos diferentes). Conferente aprovou Sorriclin; Cintia Paulino e Baby Bicho sem confirmação independente do celular (pedido ao Volnei conferir no Maps). FU1 para as 5 de 03/12. Deploy OK (check do Cloudflare). Penedo ainda tem Ortho's, Eleve e Mundo Animal (poucas avaliações); Consuldent descartada (fixo)."
     }
   ]
 }
