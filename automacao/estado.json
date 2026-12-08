@@ -10,7 +10,7 @@
     "São Miguel dos Milagres",
     "Piranhas"
   ],
-  "proximaCidade": 1,
+  "proximaCidade": 2,
   "ramosLiberais": [
     "dentista",
     "fisioterapeuta",
@@ -51,6 +51,12 @@
       "novas": 3,
       "followups": 0,
       "observacao": "Penedo (da planilha): Sorriclin, Clínica Cintia Paulino, Baby Bicho. Nenhuma com identidade visual encontrada online (monograma + paleta do ramo, 3 estilos diferentes). Conferente aprovou Sorriclin; Cintia Paulino e Baby Bicho sem confirmação independente do celular (pedido ao Volnei conferir no Maps). FU1 para as 5 de 03/12. Deploy OK (check do Cloudflare). Penedo ainda tem Ortho's, Eleve e Mundo Animal (poucas avaliações); Consuldent descartada (fixo). ATUALIZAÇÃO: Volnei pediu sem follow-ups e sem repetir empresas; os 5 FU1 de hoje foram cancelados e a coluna C da planilha foi limpa."
+    },
+    {
+      "data": "2026-12-08",
+      "novas": 3,
+      "followups": 0,
+      "observacao": "Penedo só tinha sobras fracas (Ortho's 8 aval., Eleve 9, Mundo Animal 8/4,4 — ficam de reserva); avançou para Santana do Ipanema. Da planilha: Dra. Natália Alencar (dentista 5,0/176), Odontomais (dentista 5,0/53), Mandu Car (oficina 4,7/84). Sem identidade visual vista (Facebook/Instagram bloqueados); 3 estilos distintos (delicado ameixa/dourado; moderno verde/amarelo O+; oficina escuro/vermelho). Conferente: aprovadas com ressalva (celular sem fonte independente; pedido ao Volnei conferir no Maps). Deploy Cloudflare OK. Resta em Santana: Clínica Meu Sorriso; Edinho Center Car descartada (fixo)."
     }
   ]
 }
