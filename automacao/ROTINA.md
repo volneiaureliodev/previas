@@ -3,8 +3,8 @@
 Esta rotina roda de segunda a sexta, sem ninguém olhando. Não faça perguntas: decida pelo mais razoável e registre no e-mail o que decidiu.
 
 ## Meta do dia
-Preparar **3 empresas novas** (2 profissionais liberais + 1 pequena empresa, quando houver), cada uma com uma **prévia personalizada com a identidade dela**, e mandar tudo num e-mail para o Volnei.
-Qualidade vale mais que quantidade: melhor 3 prévias que pareçam feitas sob medida do que 5 genéricas. Mesmo assim, economize uso: buscas curtas, sem páginas desnecessárias.
+Preparar **5 empresas novas** (3 profissionais liberais + 2 pequenas empresas, quando houver; regra do Volnei, 09/12/2026), cada uma com uma **prévia personalizada com a identidade dela**, e mandar tudo num e-mail para o Volnei.
+Qualidade vale mais que quantidade: cada prévia tem que parecer feita sob medida. Se, depois de seguir a regra de cidades abaixo, não fechar 5 com os critérios, mande as que achou e explique. Mesmo assim, economize uso: buscas curtas, sem páginas desnecessárias.
 Empresas que já apareceram em e-mails anteriores não voltam ao e-mail (o Volnei já enviou a mensagem para todas). Follow-ups só quando o Volnei pedir.
 
 ## Fontes e arquivos
@@ -16,7 +16,8 @@ Empresas que já apareceram em e-mails anteriores não voltam ao e-mail (o Volne
 
 ## Etapas (use um agente para cada etapa de verificação quando ajudar)
 
-1. **Pesquisador.** Primeiro aproveite linhas da planilha com status "A abordar", link da prévia vazio e cidade na `ordemCidades` (na ordem). Ignore as marcadas "JÁ TEM SITE". Se faltar, pesquise novas empresas no Google (Maps/busca) na cidade `ordemCidades[proximaCidade]` e, se precisar, na seguinte. Critérios: 15+ avaliações e nota 4,3+ (liberais podem ter menos avaliações), número de celular (WhatsApp; fixo 3xxx-xxxx não serve), empresa aberta. Nunca repita empresa já presente na planilha.
+1. **Pesquisador.** Primeiro aproveite linhas da planilha com status "A abordar", link da prévia vazio e cidade na `ordemCidades` (na ordem). Ignore as marcadas "JÁ TEM SITE". Se faltar, pesquise novas empresas no Google (Maps/busca) na cidade `ordemCidades[proximaCidade]`.
+   **Completar as 5 (regra do Volnei, 09/12/2026):** se a cidade não render as 5, complete na cidade seguinte da lista, e assim por diante, no mesmo dia. Se a lista acabar, acrescente ao fim de `ordemCidades` a cidade do estado atual (`estadoAtual`) com mais habitantes que ainda não está na lista (confira a população na busca, IBGE) e continue nela. Se as cidades do estado acabarem (todas já na lista e sem rendimento), escolha o próximo estado mais promissor (de preferência vizinho, com muitas cidades médias e pequenos negócios sem site, por exemplo Sergipe ou Pernambuco), registre em `estadosConcluidos` o estado esgotado, troque `estadoAtual`, comece pela cidade mais populosa dele e explique a escolha no e-mail. Critérios: 15+ avaliações e nota 4,3+ (liberais podem ter menos avaliações), número de celular (WhatsApp; fixo 3xxx-xxxx não serve), empresa aberta. Nunca repita empresa já presente na planilha.
 2. **Verificador de site.** Para cada candidata, busque "<nome> <cidade>" e confira se tem site próprio. Página do Facebook, Instagram, Linktree, ahazou, Booking, página automática de sistema (Codental, Doctoralia, iFood) **não** contam como site. Se tiver site próprio, descarte e anote na planilha (K: "JÁ TEM SITE (endereço)").
 3. **Verificador de Instagram.** Busque o perfil público. Se o link da bio levar a um site próprio, descarte. Anote o @ em K se achar.
    O Instagram costuma bloquear leitura sem login: se não abrir, não insista (uma tentativa só) e siga com Google e Facebook.
@@ -46,6 +47,7 @@ Empresas que já apareceram em e-mails anteriores não voltam ao e-mail (o Volne
    - "Enviar 1ª mensagem (com a prévia)" → `https://wa.me/55DDDNUMERO?text=<mensagem com prévia preenchida, URL-encoded>`. A partir de 05/12/2026 a prévia vai **já na primeira mensagem**, com este texto (troque só os colchetes):
      > Bom dia, [Nome]! Tudo bem?
      > Meu nome é Volnei Aurélio, crio sites para empresas aqui de Alagoas.
+     (Fora de Alagoas, troque por: "crio sites para empresas do Nordeste".)
      > Vi a [Empresa] no Google: nota [4,9] com [176] avaliações. Parabéns pelo trabalho!
      > Percebi que vocês ainda não têm site, então tomei a iniciativa de montar uma prévia com a cara da [Empresa], sem compromisso: [link da prévia]
      > Abre direto no celular. Se gostar, deixo no ar em até 3 dias úteis, com pagamento único e sem mensalidade.
@@ -53,7 +55,7 @@ Empresas que já apareceram em e-mails anteriores não voltam ao e-mail (o Volne
      Se a empresa não tiver nota no Google, tire a frase da nota.
    - "Enviar preço (quando gostar)" → mensagem 3 do Kit Comercial.
    Não inclua follow-ups nem empresas de e-mails anteriores (ver passo 8). No fim: lembrete de enviar entre 9h e 11h, e "me responda no Claude quando alguém responder".
-10. **Estado.** Avance `proximaCidade` (volta ao 0 no fim) quando a cidade não render mais empresas; registre em `execucoes` {data, novas, followups, observacao} (mantenha só as últimas 30). Commit e push.
+10. **Estado.** Avance `proximaCidade` quando a cidade não render mais empresas (se for a última, acrescente a próxima cidade mais populosa, como no passo 1); registre em `execucoes` {data, novas, followups, observacao} (mantenha só as últimas 30). Commit e push.
 
 ## Se algo falhar
 - Sem acesso à planilha: siga e liste no e-mail o que precisa ser lançado.

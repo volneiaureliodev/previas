@@ -11,6 +11,9 @@
     "Piranhas"
   ],
   "proximaCidade": 3,
+  "estadoAtual": "Alagoas",
+  "estadosConcluidos": [],
+  "metaDiaria": 5,
   "ramosLiberais": [
     "dentista",
     "fisioterapeuta",
