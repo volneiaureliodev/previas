@@ -10,7 +10,7 @@
     "São Miguel dos Milagres",
     "Piranhas"
   ],
-  "proximaCidade": 2,
+  "proximaCidade": 3,
   "ramosLiberais": [
     "dentista",
     "fisioterapeuta",
@@ -57,6 +57,12 @@
       "novas": 3,
       "followups": 0,
       "observacao": "Penedo só tinha sobras fracas (Ortho's 8 aval., Eleve 9, Mundo Animal 8/4,4 — ficam de reserva); avançou para Santana do Ipanema. Da planilha: Dra. Natália Alencar (dentista 5,0/176), Odontomais (dentista 5,0/53), Mandu Car (oficina 4,7/84). Sem identidade visual vista (Facebook/Instagram bloqueados); 3 estilos distintos (delicado ameixa/dourado; moderno verde/amarelo O+; oficina escuro/vermelho). Conferente: aprovadas com ressalva (celular sem fonte independente; pedido ao Volnei conferir no Maps). Deploy Cloudflare OK. Resta em Santana: Clínica Meu Sorriso; Edinho Center Car descartada (fixo)."
+    },
+    {
+      "data": "2026-12-09",
+      "novas": 2,
+      "followups": 0,
+      "observacao": "Clínica Meu Sorriso (última de Santana do Ipanema; cidade esgotada, segue Coruripe) + Iti Maria (Coruripe, da planilha). Meu Sorriso: celular, horário e serviços confirmados em notícia do Serjal; conferente aprovou com ressalva. Iti Maria: conferente aprovou (wanderlog). Sem logos vistas (FB/IG bloqueados); estilos: azul/coral arredondado e pizzaria tomate/creme/manjericão. Só 2: não achei 2º liberal com nota Google confirmável (candidatos sem nota: Dr. Ivo Brito 99904-1055, Dental Coruripe 99697-2222, Implante.com 98832-2919 em Coruripe). Deploy Cloudflare OK. Resta em Coruripe na planilha: Praiano Sunset."
     }
   ]
 }
