@@ -50,9 +50,11 @@ Empresas que já apareceram em e-mails anteriores não voltam ao e-mail (o Volne
      (Fora de Alagoas, troque por: "crio sites para empresas do Nordeste".)
      > Vi a [Empresa] no Google: nota [4,9] com [176] avaliações. Parabéns pelo trabalho!
      > Percebi que vocês ainda não têm site, então tomei a iniciativa de montar uma prévia com a cara da [Empresa], sem compromisso: [link da prévia]
+     > Ela já foi feita sob medida para a [Empresa]: [o que foi personalizado]. No site final entram a sua logo, as suas fotos e as suas cores, e você revisa tudo antes de ir ao ar.
      > Abre direto no celular. Se gostar, deixo no ar em até 3 dias úteis, com pagamento único e sem mensalidade.
      > (Se não tiver interesse, é só me avisar que não envio mais mensagens.)
      Se a empresa não tiver nota no Google, tire a frase da nota.
+     Em [o que foi personalizado], escreva só o que a prévia realmente usou, tirado da ficha de identidade (ex.: "as cores da fachada, os serviços e o horário de vocês"). Se não houve identidade visual, use "os serviços e o horário de vocês, com um visual pensado para [ramo]". (Regra do Volnei, 09/12/2026: a personalização tem que estar já na primeira mensagem.)
    - "Enviar preço (quando gostar)" → mensagem 3 do Kit Comercial.
    Não inclua follow-ups nem empresas de e-mails anteriores (ver passo 8). No fim: lembrete de enviar entre 9h e 11h, e "me responda no Claude quando alguém responder".
 10. **Estado.** Avance `proximaCidade` quando a cidade não render mais empresas (se for a última, acrescente a próxima cidade mais populosa, como no passo 1); registre em `execucoes` {data, novas, followups, observacao} (mantenha só as últimas 30). Commit e push.
