@@ -10,7 +10,7 @@
     "São Miguel dos Milagres",
     "Piranhas"
   ],
-  "proximaCidade": 3,
+  "proximaCidade": 4,
   "estadoAtual": "Alagoas",
   "estadosConcluidos": [],
   "metaDiaria": 5,
@@ -66,6 +66,12 @@
       "novas": 2,
       "followups": 0,
       "observacao": "Clínica Meu Sorriso (última de Santana do Ipanema; cidade esgotada, segue Coruripe) + Iti Maria (Coruripe, da planilha). Meu Sorriso: celular, horário e serviços confirmados em notícia do Serjal; conferente aprovou com ressalva. Iti Maria: conferente aprovou (wanderlog). Sem logos vistas (FB/IG bloqueados); estilos: azul/coral arredondado e pizzaria tomate/creme/manjericão. Só 2: não achei 2º liberal com nota Google confirmável (candidatos sem nota: Dr. Ivo Brito 99904-1055, Dental Coruripe 99697-2222, Implante.com 98832-2919 em Coruripe). Deploy Cloudflare OK. Resta em Coruripe na planilha: Praiano Sunset."
+    },
+    {
+      "data": "2026-12-10",
+      "novas": 4,
+      "followups": 0,
+      "observacao": "Praiano Sunset (última de Coruripe na planilha; cidade esgotada, segue Delmiro Gouveia) + Delmiro Gouveia: Life Odontologia Especializada (nova, fonte CAA-AL; sem nota Google achada), Zinho Autopeças e Adriana Coiffeur (da planilha). Só 1 liberal: diretórios de Delmiro só têm fixos ou clínicas com site (Clínica Sorriso tem clinicasorrisose.com.br); sobra CRT Odontologia (Dra. Caroline R. Torres, (82) 98129-2884, 1 avaliação, nota não confirmada). Sem identidade visual vista (Instagram/Facebook/Maps bloqueados); 4 estilos distintos. Conferente: aprovadas com ressalva (3 da planilha sem fonte independente do celular). Corrigido erro do modelo quando não há nota Google (#reviews). Links não testados daqui (proxy bloqueia pages.dev)."
     }
   ]
 }

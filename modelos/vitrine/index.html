@@ -557,7 +557,7 @@ footer a{color:#fff}
 
   // Avaliações
   if (!C.avaliacoes.length && !C.notaGoogle) $("#avaliacoes").remove();
-  $("#reviews").innerHTML = C.avaliacoes.map(a => `<blockquote class="review rv" data-tilt><span class="stars" aria-hidden="true">★★★★★</span><p>“${esc(a.texto)}”</p><cite>${esc(a.nome)}</cite></blockquote>`).join("");
+  if ($("#reviews")) $("#reviews").innerHTML = C.avaliacoes.map(a => `<blockquote class="review rv" data-tilt><span class="stars" aria-hidden="true">★★★★★</span><p>“${esc(a.texto)}”</p><cite>${esc(a.nome)}</cite></blockquote>`).join("");
 
   // Horários e status
   const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
