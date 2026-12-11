@@ -10,7 +10,7 @@
     "São Miguel dos Milagres",
     "Piranhas"
   ],
-  "proximaCidade": 4,
+  "proximaCidade": 5,
   "estadoAtual": "Alagoas",
   "estadosConcluidos": [],
   "metaDiaria": 5,
@@ -72,6 +72,12 @@
       "novas": 4,
       "followups": 0,
       "observacao": "Praiano Sunset (última de Coruripe na planilha; cidade esgotada, segue Delmiro Gouveia) + Delmiro Gouveia: Life Odontologia Especializada (nova, fonte CAA-AL; sem nota Google achada), Zinho Autopeças e Adriana Coiffeur (da planilha). Só 1 liberal: diretórios de Delmiro só têm fixos ou clínicas com site (Clínica Sorriso tem clinicasorrisose.com.br); sobra CRT Odontologia (Dra. Caroline R. Torres, (82) 98129-2884, 1 avaliação, nota não confirmada). Sem identidade visual vista (Instagram/Facebook/Maps bloqueados); 4 estilos distintos. Conferente: aprovadas com ressalva (3 da planilha sem fonte independente do celular). Corrigido erro do modelo quando não há nota Google (#reviews). Links não testados daqui (proxy bloqueia pages.dev)."
+    },
+    {
+      "data": "2026-12-11",
+      "novas": 3,
+      "followups": 0,
+      "observacao": "Delmiro Gouveia esgotada (CRT Odontologia reprovada pelo conferente por falta de fonte; Jheffmotos só 10 aval.); segue Marechal Deodoro. Da planilha: Studio You Fit (5,0/85) e J6 Fitness (4,5/128); nova: Cainã Brito, nutricionista (Doctoralia/Cronoshare, sem nota Google). Dados reais do Wellhub (endereço, horários, modalidades, Instagram). Logos das academias existem no Wellhub mas não deu para visualizar (proxy) — pedir arquivo ao fechar. Só 1 liberal: Doctoralia/Cronoshare de Marechal mostram psicólogas e dentistas sem celular visível. Deploy Cloudflare OK. Resta em Marechal: Fitness Academy GK (4,7/100, não verificada)."
     }
   ]
 }
