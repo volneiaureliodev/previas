@@ -10,7 +10,7 @@
     "São Miguel dos Milagres",
     "Piranhas"
   ],
-  "proximaCidade": 6,
+  "proximaCidade": 7,
   "estadoAtual": "Alagoas",
   "estadosConcluidos": [],
   "metaDiaria": 5,
@@ -84,6 +84,12 @@
       "novas": 5,
       "followups": 0,
       "observacao": "Fitness Academy GK (última de Marechal Deodoro; cidade esgotada, segue Maragogi) + Maragogi: Pousada Salém (da planilha; dados reais da Travelocity), Dra. Cristiane Monteiro (dentista), Psicóloga Dayane Barros e Reabilite (fisioterapia) — as 3 liberais do guia Destino Maragogi, sem nota Google. Sem identidade visual vista em nenhuma (monograma + 5 estilos distintos). Conferente: todas aprovadas com ressalva (celular sem segunda fonte). Deploy Cloudflare OK. Reservas: Dra. Lyara Vila Nova e Samira Inis (nutricionistas, São Miguel dos Milagres), Odontomar (Maragogi, sem celular). Dra. Lívia Carvalho (Marechal) parece ter site (draliviacarvalho.com)."
+    },
+    {
+      "data": "2026-12-15",
+      "novas": 4,
+      "followups": 0,
+      "observacao": "Maragogi esgotada (segue São Miguel dos Milagres). Do guia destinomaragogi.com: Dra. Lyara Vila Nova (nutricionista, São Miguel dos Milagres), Bárbara Arantes (nutricionista, Maragogi, DDD 81), Clínica Estética Anny Cavalcanti (DDD 81) e Espaço Lotus (Barra Grande, @_spacelotus). Nenhuma com nota Google nem segunda fonte do celular; conferente aprovou com ressalva. Samira Inis reprovada (nome não achado, celular genérico). Empresas com boa nota em Maragogi sem celular achado: Studio Nete Andrade, Club do Corpo, Barra Vet; E3 Fitness tem site. Sem identidade visual vista (guia e Instagram bloqueados); 4 estilos distintos. Corrigido mono3d.js ausente na Adriana Coiffeur. Deploy Cloudflare OK. Sobras: Barbearia Styllus Paulista (82) 98867-0266, All Fitness (82) 99838-4104 (sem avaliações)."
     }
   ]
 }
