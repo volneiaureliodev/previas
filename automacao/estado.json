@@ -10,7 +10,7 @@
     "São Miguel dos Milagres",
     "Piranhas"
   ],
-  "proximaCidade": 7,
+  "proximaCidade": 8,
   "estadoAtual": "Alagoas",
   "estadosConcluidos": [],
   "metaDiaria": 5,
@@ -90,6 +90,12 @@
       "novas": 4,
       "followups": 0,
       "observacao": "Maragogi esgotada (segue São Miguel dos Milagres). Do guia destinomaragogi.com: Dra. Lyara Vila Nova (nutricionista, São Miguel dos Milagres), Bárbara Arantes (nutricionista, Maragogi, DDD 81), Clínica Estética Anny Cavalcanti (DDD 81) e Espaço Lotus (Barra Grande, @_spacelotus). Nenhuma com nota Google nem segunda fonte do celular; conferente aprovou com ressalva. Samira Inis reprovada (nome não achado, celular genérico). Empresas com boa nota em Maragogi sem celular achado: Studio Nete Andrade, Club do Corpo, Barra Vet; E3 Fitness tem site. Sem identidade visual vista (guia e Instagram bloqueados); 4 estilos distintos. Corrigido mono3d.js ausente na Adriana Coiffeur. Deploy Cloudflare OK. Sobras: Barbearia Styllus Paulista (82) 98867-0266, All Fitness (82) 99838-4104 (sem avaliações)."
+    },
+    {
+      "data": "2026-12-16",
+      "novas": 3,
+      "followups": 0,
+      "observacao": "São Miguel dos Milagres esgotada (nada novo com celular confirmável); segue Piranhas. Nalva Cozinha Autoral (4,8/437) e Restaurante Canyons do Gavião (4,5/693), do Wanderlog; RF Fisio Center (Xingó, CNPJ ativo, celular do Solutudo, sem nota). Fiz 3 (meta da tarefa agendada) e não 5: Piranhas quase sem liberais com celular online (psicologia vazia no Solutudo; dentista Roberta Cristina sem telefone). Sem identidade visual vista (Instagram/Facebook não abrem). Conferente: as 3 aprovadas com ressalva (celular de uma fonte). Prévias com estilos distintos; Nalva com dois turnos no domingo (ajuste de horários na cópia). Deploy Cloudflare OK. Reservas em Piranhas: Flor de Cactus (98213-7822; pousada homônima pode ter site), O Lampião (98221-1011), Caldinho do Negão (98850-8424), Ergon Fisio (98158-3142), IE Odontologia/Piau (99651-4442), Dona Gui (98758-5414, 4,2)."
     }
   ]
 }
