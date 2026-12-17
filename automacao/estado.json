@@ -8,9 +8,10 @@
     "Marechal Deodoro",
     "Maragogi",
     "São Miguel dos Milagres",
-    "Piranhas"
+    "Piranhas",
+    "Rio Largo"
   ],
-  "proximaCidade": 8,
+  "proximaCidade": 9,
   "estadoAtual": "Alagoas",
   "estadosConcluidos": [],
   "metaDiaria": 5,
@@ -96,6 +97,12 @@
       "novas": 3,
       "followups": 0,
       "observacao": "São Miguel dos Milagres esgotada (nada novo com celular confirmável); segue Piranhas. Nalva Cozinha Autoral (4,8/437) e Restaurante Canyons do Gavião (4,5/693), do Wanderlog; RF Fisio Center (Xingó, CNPJ ativo, celular do Solutudo, sem nota). Fiz 3 (meta da tarefa agendada) e não 5: Piranhas quase sem liberais com celular online (psicologia vazia no Solutudo; dentista Roberta Cristina sem telefone). Sem identidade visual vista (Instagram/Facebook não abrem). Conferente: as 3 aprovadas com ressalva (celular de uma fonte). Prévias com estilos distintos; Nalva com dois turnos no domingo (ajuste de horários na cópia). Deploy Cloudflare OK. Reservas em Piranhas: Flor de Cactus (98213-7822; pousada homônima pode ter site), O Lampião (98221-1011), Caldinho do Negão (98850-8424), Ergon Fisio (98158-3142), IE Odontologia/Piau (99651-4442), Dona Gui (98758-5414, 4,2)."
+    },
+    {
+      "data": "2026-12-17",
+      "novas": 3,
+      "followups": 0,
+      "observacao": "Piranhas: Restaurante e Chalés O Lampião (4,4/991, Wanderlog). Piranhas sem liberais com celular confirmável (Ergon Fisio e IE Odontologia não achados em nenhuma fonte); lista de cidades acabou, então acrescentei Rio Largo (≈94 mil hab.; pulei Maceió e Arapiraca por serem capital/grandes, lista sempre foi do interior; perguntado ao Volnei no e-mail). Rio Largo: Ortoclin e Ilumine Clínica Odontológica (Solutudo, sem nota Google). Sem identidade visual vista em nenhuma; 3 estilos distintos. Conferente: as 3 com ressalva (celular de uma fonte). Deploy Cloudflare OK. Reservas: Piranhas — Flor de Cactus (98213-7822), Caldinho do Negão (98850-8424), Dona Gui (98758-5414); Rio Largo — Clínica Odontológica Rio Largo (98806-9234), F J Marinho (99993-8319), Sorridente (99948-4870), Jomec e Radar (planilha)."
     }
   ]
 }
