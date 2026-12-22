@@ -9,9 +9,11 @@
     "Maragogi",
     "São Miguel dos Milagres",
     "Piranhas",
-    "Rio Largo"
+    "Rio Largo",
+    "União dos Palmares",
+    "São Miguel dos Campos"
   ],
-  "proximaCidade": 9,
+  "proximaCidade": 10,
   "estadoAtual": "Alagoas",
   "estadosConcluidos": [],
   "metaDiaria": 5,
@@ -115,6 +117,12 @@
       "novas": 3,
       "followups": 0,
       "observacao": "Rio Largo: TH Centro Automotivo (da planilha, 4,5/14; CNPJá confirma o celular no formato antigo 8808-1947, ativa desde 2019, filial em Arapiraca), Clínica Odontológica Vem Sorrir (Solutudo + odontologia.net.br, seg–sex 9h–18h) e Psicóloga Crislayne Marques (Solutudo + saudecidade.com, @psi.crislaynemarques). Sem identidade visual vista (Instagram não abre); 3 estilos distintos (oficina verde-garagem/amarelo Saira Condensed zebrado; dentista terracota/laranja/verde-água Baloo 2 círculo; psicóloga azul-névoa/rosa-argila Newsreader itálico). Conferente: as 3 com ressalva. Deploy Cloudflare OK. saudecidade.com mostra outro celular para a Sorridente (98770-2718; avisado no e-mail). Reservas em Rio Largo: F J Marinho (99993-8319), R.G. (98801-3177), Clínica Odontológica Rio Largo (98806-9234 no Solutudo / 99827-4720 no saudecidade), Dr. José Cláudio Calado (99971-6885), Karinne Lourenço (99641-5839), Vidativa (98706-9550), Studio Luanna Acioly (99628-1111), Nutri Santos (98872-4078); oficinas Famec, M M Autoservice, Império Car."
+    },
+    {
+      "data": "2026-12-22",
+      "novas": 3,
+      "followups": 0,
+      "observacao": "Rio Largo encerrada (sobras sem nota Google nem segunda fonte; Solutudo bloqueado nesta execução por permissão de acesso). Acrescentadas União dos Palmares (≈59 mil) e São Miguel dos Campos (≈52 mil); segue em União dos Palmares. Da planilha: Dental Clinic (União, 5,0/15; só fonte do Maps, conferente com ressalva), Garras e Patas Clínica Veterinária (São Miguel, 4,8/42; credenciada Pet Life) e Academia Top Fitness (União, 4,8/39; CNPJ 46.529.088/0001-34, R. Juvenal Mendonça, 80, Centro; @academiatopfitness.al). Sem identidade visual vista; 3 estilos distintos (cobalto/pêssego Instrument Serif; verde-musgo/laranja Bricolage orgânico; preto/verde-limão Anton escuro). Deploy Cloudflare OK. Reservas: União — GR Fitness (99948-6470), Focus Fitness (99153-4462), Corpore Fit (99303-9043); São Miguel — BIG Rações (99101-6861), Pet Clin (99912-4686). Faltam liberais com nota nessas cidades. Rio Largo ainda tem reservas fracas (F J Marinho, R.G., Karinne Lourenço, Vidativa, Nutri Santos)."
     }
   ]
 }
